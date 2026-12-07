@@ -34,7 +34,7 @@ LINK_OVERRIDES = {
 # Project/overview page for a source, keyed by source URL. Overrides the repo
 # auto-derived from a github.com raw URL.
 REPO_OVERRIDES = {
-    "https://big.oisd.nl": "https://github.com/sjhgvr/oisd",
+    "https://big.oisd.nl": "https://oisd.nl/",
     "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/refs/heads/main/filters/security/filter_31_StalkerwareIndicatorsList/filter.txt":
         "https://github.com/AssoEchap/stalkerware-indicators",
 }
@@ -49,7 +49,7 @@ def source_repo(url):
         if not match:
             return None
         repo = f"https://github.com/{match.group(1)}/{match.group(2)}"
-    label = repo.replace("https://", "", 1)
+    label = repo.replace("https://", "", 1).rstrip("/")
     return label, repo
 
 
