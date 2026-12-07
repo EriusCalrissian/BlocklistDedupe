@@ -23,8 +23,8 @@ If you already use any of the [sources](#sources) individually, remove them. The
 | | Rules |
 | --- | ---: |
 | Sum of all sources | 686,575 |
-| Merged list | **480,636** |
-| Removed (duplicates, redundant subdomains, exclusions) | 205,939 (**30.0%**) |
+| Merged list | **481,343** |
+| Removed (duplicates, redundant subdomains, exclusions) | 205,232 (**29.9%**) |
 <!-- stats:end -->
 
 ## Sources
