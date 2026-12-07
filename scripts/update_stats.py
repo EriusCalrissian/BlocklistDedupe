@@ -20,11 +20,37 @@ LICENSE_NAMES = [
 ]
 # Licenses of sources whose header does not declare one, keyed by source URL.
 LICENSE_OVERRIDES = {
+    "https://big.oisd.nl":
+        ("GPL-3.0", "https://oisd.nl/faq#license"),
     "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/refs/heads/main/filters/security/filter_31_StalkerwareIndicatorsList/filter.txt":
         ("CC BY 4.0", "https://github.com/AssoEchap/stalkerware-indicators#license"),
     "https://raw.githubusercontent.com/DandelionSprout/adfilt/refs/heads/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareAdGuardHome.txt":
         ("Dandelicence", "https://github.com/DandelionSprout/adfilt/blob/master/LICENSE.md"),
 }
+# Link shown in the "Source" column, keyed by source URL. Defaults to the raw source URL.
+LINK_OVERRIDES = {
+    "https://big.oisd.nl": "https://oisd.nl/setup/adguardhome",
+}
+# Project/overview page for a source, keyed by source URL. Overrides the repo
+# auto-derived from a github.com raw URL.
+REPO_OVERRIDES = {
+    "https://big.oisd.nl": "https://github.com/sjhgvr/oisd",
+    "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/refs/heads/main/filters/security/filter_31_StalkerwareIndicatorsList/filter.txt":
+        "https://github.com/AssoEchap/stalkerware-indicators",
+}
+
+
+def source_repo(url):
+    """Return the ("github.com/owner/repo", repo_url) pair for a source, or None."""
+    if url in REPO_OVERRIDES:
+        repo = REPO_OVERRIDES[url]
+    else:
+        match = re.match(r"https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/", url)
+        if not match:
+            return None
+        repo = f"https://github.com/{match.group(1)}/{match.group(2)}"
+    label = repo.replace("https://", "", 1)
+    return label, repo
 
 
 def count_rules(lines):
@@ -98,6 +124,9 @@ def main():
         license = source_license(source, lines, license_cache)
         sources.append((source_name(source, lines), source, count, license))
 
+    # Highest rule count first; sources that failed to fetch sort last.
+    sources.sort(key=lambda s: (s[2] is not None, s[2] or 0), reverse=True)
+
     total = sum(count for _, _, count, _ in sources if count is not None)
     merged = count_rules(OUTPUT.read_text(encoding="utf-8").splitlines())
     removed = total - merged
@@ -112,14 +141,18 @@ def main():
     ]
 
     source_table = [
-        "| Source | Format | License | Rules |",
-        "| --- | --- | --- | ---: |",
+        "| Source | Source Repo | Format | License | Rules |",
+        "| --- | --- | --- | --- | ---: |",
     ]
     for name, source, count, license in sources:
+        url = source["source"]
         rules = "n/a" if count is None else f"{count:,}"
         license = "n/a" if license is None else f"[{license[0]}]({license[1]})"
+        repo = source_repo(url)
+        repo = "n/a" if repo is None else f"[{repo[0]}]({repo[1]})"
         name = name.replace("|", "\\|").replace("[", "\\[").replace("]", "\\]")
-        source_table.append(f"| [{name}]({source['source']}) | {source.get('type', 'adblock')} | {license} | {rules} |")
+        link = LINK_OVERRIDES.get(url, url)
+        source_table.append(f"| [{name}]({link}) | {repo} | {source.get('type', 'adblock')} | {license} | {rules} |")
 
     readme = README.read_text(encoding="utf-8")
     readme = replace_section(readme, "stats", stats)
