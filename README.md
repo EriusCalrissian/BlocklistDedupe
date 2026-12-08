@@ -22,9 +22,9 @@ If you already use any of the [sources](#sources) individually, remove them. The
 <!-- stats:start -->
 | | Rules |
 | --- | ---: |
-| Sum of all sources | 686,575 |
-| Merged list | **481,343** |
-| Removed (duplicates, redundant subdomains, exclusions) | 205,232 (**29.9%**) |
+| Sum of all sources | 730,523 |
+| Merged list | **512,986** |
+| Removed (duplicates, redundant subdomains, exclusions) | 217,537 (**29.8%**) |
 <!-- stats:end -->
 
 ## Sources
@@ -32,13 +32,13 @@ If you already use any of the [sources](#sources) individually, remove them. The
 <!-- sources:start -->
 | Source | Source Repo | Format | License | Rules |
 | --- | --- | --- | --- | ---: |
-| [HaGeZi's Threat Intelligence Feeds - medium version (best for browser/mobile ad blockers)](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt) | [github.com/hagezi/dns-blocklists](https://github.com/hagezi/dns-blocklists) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) | 231,218 |
-| [HaGeZi's Multi PRO - extended protection (recommended)](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt) | [github.com/hagezi/dns-blocklists](https://github.com/hagezi/dns-blocklists) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) | 216,638 |
-| [oisd big](https://oisd.nl/setup/adguardhome) | [oisd.nl](https://oisd.nl/) | adblock | [GPL-3.0](https://oisd.nl/faq#license) | 215,573 |
+| [HaGeZi's Threat Intelligence Feeds - medium version (best for browser/mobile ad blockers)](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt) | [github.com/hagezi/dns-blocklists](https://github.com/hagezi/dns-blocklists) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) | 259,519 |
+| [HaGeZi's Multi PRO - extended protection (recommended)](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt) | [github.com/hagezi/dns-blocklists](https://github.com/hagezi/dns-blocklists) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) | 230,862 |
+| [oisd big](https://oisd.nl/setup/adguardhome) | [oisd.nl](https://oisd.nl/) | adblock | [GPL-3.0](https://oisd.nl/faq#license) | 216,998 |
 | [AntiMalwareAdGuardHome.txt](https://raw.githubusercontent.com/DandelionSprout/adfilt/refs/heads/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareAdGuardHome.txt) | [github.com/DandelionSprout/adfilt](https://github.com/DandelionSprout/adfilt) | adblock | [Dandelicence](https://github.com/DandelionSprout/adfilt/blob/master/LICENSE.md) | 12,564 |
 | [Complete Encrypted DNS Bypass Blocklist - incl. dnsbunker.org](https://raw.githubusercontent.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist/main/adblock/doh.txt) | [github.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist](https://github.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist) | adblock | [GPL-3.0](https://github.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist/blob/main/LICENSE) | 3,632 |
-| [HaGeZi's DynDNS - guards against dynamic DNS abuse!](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/dyndns.txt) | [github.com/hagezi/dns-blocklists](https://github.com/hagezi/dns-blocklists) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) | 1,909 |
-| [HaGeZi's Badware Hoster - guards against malicious hosting services!](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/hoster.txt) | [github.com/hagezi/dns-blocklists](https://github.com/hagezi/dns-blocklists) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) | 1,399 |
+| [HaGeZi's DynDNS - guards against dynamic DNS abuse!](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/dyndns.txt) | [github.com/hagezi/dns-blocklists](https://github.com/hagezi/dns-blocklists) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) | 1,904 |
+| [HaGeZi's Badware Hoster - guards against malicious hosting services!](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/hoster.txt) | [github.com/hagezi/dns-blocklists](https://github.com/hagezi/dns-blocklists) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) | 1,402 |
 | [Stalkerware Indicators List](https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/refs/heads/main/filters/security/filter_31_StalkerwareIndicatorsList/filter.txt) | [github.com/AssoEchap/stalkerware-indicators](https://github.com/AssoEchap/stalkerware-indicators) | adblock | [CC BY 4.0](https://github.com/AssoEchap/stalkerware-indicators#license) | 929 |
 | [HaGeZi's TikTok Tracker - blocks built-in trackers from devices, apps, and OSes!](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.tiktok.txt) | [github.com/hagezi/dns-blocklists](https://github.com/hagezi/dns-blocklists) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) | 548 |
 | [HaGeZi's OPPO & Realme Tracker - blocks built-in trackers from devices, apps, and OSes!](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.oppo-realme.txt) | [github.com/hagezi/dns-blocklists](https://github.com/hagezi/dns-blocklists) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) | 515 |
