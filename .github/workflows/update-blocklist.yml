@@ -2,7 +2,11 @@ name: Update blocklist
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    # Three times a day, shortly after upstream's own builds
+    # (HaGeZi ~23:00/08:00/15:00 UTC, my DoH list ~00:00/09:00/16:00 UTC).
+    - cron: "7 0 * * *"
+    - cron: "7 9 * * *"
+    - cron: "7 16 * * *"
   workflow_dispatch:
   push:
     branches: [main]

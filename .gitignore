@@ -1,6 +1,10 @@
 # Build artifacts (dist/blocklist-main.txt is committed by the workflow)
 dist/*.tmp
 
+# Python (local update_stats.py runs)
+__pycache__/
+*.pyc
+
 # Node (local hostlist-compiler runs)
 node_modules/
 npm-debug.log*

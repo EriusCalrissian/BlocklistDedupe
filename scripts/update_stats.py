@@ -3,6 +3,7 @@
 import json
 import re
 import sys
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -27,30 +28,40 @@ LICENSE_OVERRIDES = {
     "https://raw.githubusercontent.com/DandelionSprout/adfilt/refs/heads/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareAdGuardHome.txt":
         ("Dandelicence", "https://github.com/DandelionSprout/adfilt/blob/master/LICENSE.md"),
 }
-# Link shown in the "Source" column, keyed by source URL. Defaults to the raw source URL.
+# Link shown in the "List (raw)" column, keyed by source URL. Defaults to the raw source URL.
 LINK_OVERRIDES = {
-    "https://big.oisd.nl": "https://oisd.nl/setup/adguardhome",
+    "https://big.oisd.nl": "https://big.oisd.nl/",
 }
-# Project/overview page for a source, keyed by source URL. Overrides the repo
-# auto-derived from a github.com raw URL.
+# Project/source page for a source, keyed by source URL. Overrides the repo
+# auto-derived from a github.com raw URL. HaGeZi lists point to their README section.
+HAGEZI = "https://github.com/hagezi/dns-blocklists"
 REPO_OVERRIDES = {
-    "https://big.oisd.nl": "https://oisd.nl/",
+    "https://big.oisd.nl": "https://oisd.nl/setup/adguardhome",
     "https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/refs/heads/main/filters/security/filter_31_StalkerwareIndicatorsList/filter.txt":
         "https://github.com/AssoEchap/stalkerware-indicators",
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt": f"{HAGEZI}#tifmedium",
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt": f"{HAGEZI}#pro",
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/dyndns.txt": f"{HAGEZI}#dyndns",
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/hoster.txt": f"{HAGEZI}#hoster",
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.amazon.txt": f"{HAGEZI}#native",
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.apple.txt": f"{HAGEZI}#native",
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.huawei.txt": f"{HAGEZI}#native",
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.oppo-realme.txt": f"{HAGEZI}#native",
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.samsung.txt": f"{HAGEZI}#native",
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.tiktok.txt": f"{HAGEZI}#native",
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.winoffice.txt": f"{HAGEZI}#native",
+    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.xiaomi.txt": f"{HAGEZI}#native",
 }
 
 
 def source_repo(url):
-    """Return the ("github.com/owner/repo", repo_url) pair for a source, or None."""
+    """Return the source/repo URL for a source, or None."""
     if url in REPO_OVERRIDES:
-        repo = REPO_OVERRIDES[url]
-    else:
-        match = re.match(r"https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/", url)
-        if not match:
-            return None
-        repo = f"https://github.com/{match.group(1)}/{match.group(2)}"
-    label = repo.replace("https://", "", 1).rstrip("/")
-    return label, repo
+        return REPO_OVERRIDES[url]
+    match = re.match(r"https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/", url)
+    if not match:
+        return None
+    return f"https://github.com/{match.group(1)}/{match.group(2)}"
 
 
 def count_rules(lines):
@@ -132,7 +143,21 @@ def main():
     removed = total - merged
     percent = removed / total * 100 if total else 0
 
+    def badge(label, message, color):
+        quote = lambda s: urllib.parse.quote(str(s).replace("-", "--").replace("_", "__"), safe="")
+        return f"![{label}](https://img.shields.io/badge/{quote(label)}-{quote(message)}-{color})"
+
+    # 20-segment bar: kept rules on the left (dark █), removed on the right (light ░).
+    removed_segments = round(percent / 5)
+    bar = "█" * (20 - removed_segments) + "░" * removed_segments
+
     stats = [
+        badge("sources", f"{total:,} rules", "informational"),
+        badge("merged", f"{merged:,} rules", "success"),
+        badge("removed", f"{removed:,} ({percent:.1f}%)", "lightgrey"),
+        "",
+        f"`{bar}` **{percent:.1f}%** smaller than the sum of its sources.",
+        "",
         "| | Rules |",
         "| --- | ---: |",
         f"| Sum of all sources | {total:,} |",
@@ -141,18 +166,18 @@ def main():
     ]
 
     source_table = [
-        "| Source | Source Repo | Format | License | Rules |",
-        "| --- | --- | --- | --- | ---: |",
+        "| Rules | List (raw) | Source | Format | License |",
+        "| ---: | --- | --- | --- | --- |",
     ]
     for name, source, count, license in sources:
         url = source["source"]
         rules = "n/a" if count is None else f"{count:,}"
         license = "n/a" if license is None else f"[{license[0]}]({license[1]})"
         repo = source_repo(url)
-        repo = "n/a" if repo is None else f"[{repo[0]}]({repo[1]})"
+        repo = "n/a" if repo is None else f"[Link]({repo})"
         name = name.replace("|", "\\|").replace("[", "\\[").replace("]", "\\]")
         link = LINK_OVERRIDES.get(url, url)
-        source_table.append(f"| [{name}]({link}) | {repo} | {source.get('type', 'adblock')} | {license} | {rules} |")
+        source_table.append(f"| {rules} | [{name}]({link}) | {repo} | {source.get('type', 'adblock')} | {license} |")
 
     readme = README.read_text(encoding="utf-8")
     readme = replace_section(readme, "stats", stats)
