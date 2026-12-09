@@ -20,17 +20,13 @@ If you already use any of the [sources](#sources) individually, remove them. The
 ## Reduction
 
 <!-- stats:start -->
-![sources](https://img.shields.io/badge/sources-732%2C366%20rules-informational)
-![merged](https://img.shields.io/badge/merged-514%2C026%20rules-success)
-![removed](https://img.shields.io/badge/removed-218%2C340%20%2829.8%25%29-lightgrey)
+<p align="center"><img src="https://quickchart.io/chart?bkg=transparent&w=460&h=300&v=4&c=%7B%22type%22%3A%22doughnut%22%2C%22data%22%3A%7B%22labels%22%3A%5B%22Merged%20%5Cu00b7%2070.2%25%22%2C%22Removed%20%5Cu00b7%2029.8%25%22%5D%2C%22datasets%22%3A%5B%7B%22data%22%3A%5B514026%2C218442%5D%2C%22backgroundColor%22%3A%5B%22getGradientFillHelper%28%27vertical%27%2C%20%5B%27%236ee7b7%27%2C%20%27%23059669%27%5D%29%22%2C%22getGradientFillHelper%28%27vertical%27%2C%20%5B%27%23eef1f4%27%2C%20%27%23c7cdd4%27%5D%29%22%5D%2C%22borderColor%22%3A%22rgba%280%2C0%2C0%2C0%29%22%2C%22borderWidth%22%3A3%2C%22borderRadius%22%3A8%2C%22spacing%22%3A2%7D%5D%7D%2C%22options%22%3A%7B%22cutout%22%3A%2272%25%22%2C%22layout%22%3A%7B%22padding%22%3A8%7D%2C%22plugins%22%3A%7B%22legend%22%3A%7B%22position%22%3A%22bottom%22%2C%22labels%22%3A%7B%22usePointStyle%22%3Atrue%2C%22pointStyle%22%3A%22circle%22%2C%22padding%22%3A16%2C%22color%22%3A%22%236b7280%22%2C%22font%22%3A%7B%22size%22%3A13%2C%22weight%22%3A%22600%22%7D%7D%7D%2C%22doughnutlabel%22%3A%7B%22labels%22%3A%5B%7B%22text%22%3A%22%5Cu221230%25%22%2C%22color%22%3A%22%23059669%22%2C%22font%22%3A%7B%22size%22%3A42%2C%22weight%22%3A%22bold%22%7D%7D%2C%7B%22text%22%3A%22fewer%20rules%22%2C%22color%22%3A%22%239ca3af%22%2C%22font%22%3A%7B%22size%22%3A14%7D%7D%5D%7D%7D%7D%7D" alt="Reduction: 29.8% fewer rules than the sum of its sources" width="460"></p>
 
-`██████████████░░░░░░` **29.8%** smaller than the sum of its sources.
-
-| | Rules |
-| --- | ---: |
-| Sum of all sources | 732,366 |
-| Merged list | **514,026** |
-| Removed (duplicates, redundant subdomains, exclusions) | 218,340 (**29.8%**) |
+| Rules | |
+| ---: | --- |
+| 732,468 | Sum of all sources |
+| **514,026** | Merged list |
+| 218,442 (**29.8%**) | Removed (duplicates, redundant subdomains, exclusions) |
 <!-- stats:end -->
 
 ## Sources
@@ -40,7 +36,7 @@ If you already use any of the [sources](#sources) individually, remove them. The
 | ---: | --- | --- | --- | --- |
 | 260,464 | [HaGeZi's Threat Intelligence Feeds - medium version (best for browser/mobile ad blockers)](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt) | [Link](https://github.com/hagezi/dns-blocklists#tifmedium) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) |
 | 231,082 | [HaGeZi's Multi PRO - extended protection (recommended)](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt) | [Link](https://github.com/hagezi/dns-blocklists#pro) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) |
-| 217,716 | [oisd big](https://big.oisd.nl/) | [Link](https://oisd.nl/setup/adguardhome) | adblock | [GPL-3.0](https://oisd.nl/faq#license) |
+| 217,818 | [oisd big](https://big.oisd.nl/) | [Link](https://oisd.nl/setup/adguardhome) | adblock | [GPL-3.0](https://oisd.nl/faq#license) |
 | 12,564 | [AntiMalwareAdGuardHome.txt](https://raw.githubusercontent.com/DandelionSprout/adfilt/refs/heads/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareAdGuardHome.txt) | [Link](https://github.com/DandelionSprout/adfilt) | adblock | [Dandelicence](https://github.com/DandelionSprout/adfilt/blob/master/LICENSE.md) |
 | 3,592 | [Complete Encrypted DNS Bypass Blocklist - incl. dnsbunker.org](https://raw.githubusercontent.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist/main/adblock/doh.txt) | [Link](https://github.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist) | adblock | [GPL-3.0](https://github.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist/blob/main/LICENSE) |
 | 1,904 | [HaGeZi's DynDNS - guards against dynamic DNS abuse!](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/dyndns.txt) | [Link](https://github.com/hagezi/dns-blocklists#dyndns) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) |
@@ -60,7 +56,7 @@ If you already use any of the [sources](#sources) individually, remove them. The
 
 A [GitHub Action](.github/workflows/update-blocklist.yml) builds the list:
 
-- **When:** three times a day at 00:07, 09:07 and 16:07 UTC, shortly after the upstream lists publish their own builds (HaGeZi around 23:00, 08:00 and 15:00 UTC; the DoH list shortly after). Also on every push to `main` that changes `configuration.json`, `exclusions.txt`, `scripts/update_stats.py` or the workflow, and manually via **Actions → Update blocklist → Run workflow**.
+- **When:** three times a day at 00:14, 09:14 and 16:14 UTC, after the upstream lists publish their own builds (HaGeZi around 23:00, 08:00 and 15:00 UTC; the DoH list at 00:07, 09:07 and 16:07 UTC). Also on every push to `main` that changes `configuration.json`, `exclusions.txt`, `scripts/update_stats.py` or the workflow, and manually via **Actions → Update blocklist → Run workflow**.
 - **Build:** HostlistCompiler merges all sources, removes duplicates and redundant subdomains, and applies the exclusions.
 - **Safety:** if fewer than 1,000 rules compile (for example because sources are down), the build fails and the previous list stays in place.
 - **Commit:** the list is committed only if its rules changed (header timestamps are ignored). Both tables above are refreshed by [`scripts/update_stats.py`](scripts/update_stats.py).

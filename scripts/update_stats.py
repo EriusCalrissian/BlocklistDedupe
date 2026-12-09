@@ -143,26 +143,59 @@ def main():
     removed = total - merged
     percent = removed / total * 100 if total else 0
 
-    def badge(label, message, color):
-        quote = lambda s: urllib.parse.quote(str(s).replace("-", "--").replace("_", "__"), safe="")
-        return f"![{label}](https://img.shields.io/badge/{quote(label)}-{quote(message)}-{color})"
-
-    # 20-segment bar: kept rules on the left (dark █), removed on the right (light ░).
-    removed_segments = round(percent / 5)
-    bar = "█" * (20 - removed_segments) + "░" * removed_segments
+    # Doughnut chart (QuickChart, rendered as a PNG so it shows in the README).
+    # The merged slice uses a green gradient, the removed slice a muted grey one;
+    # rounded, spaced segments on a transparent background read well on GitHub's
+    # light and dark themes. The centre shows the reduction, big and bold.
+    merged_fill = "getGradientFillHelper('vertical', ['#6ee7b7', '#059669'])"
+    removed_fill = "getGradientFillHelper('vertical', ['#eef1f4', '#c7cdd4'])"
+    chart = {
+        "type": "doughnut",
+        "data": {
+            "labels": [f"Merged \u00b7 {100 - percent:.1f}%", f"Removed \u00b7 {percent:.1f}%"],
+            "datasets": [{
+                "data": [merged, removed],
+                "backgroundColor": [merged_fill, removed_fill],
+                "borderColor": "rgba(0,0,0,0)",
+                "borderWidth": 3,
+                "borderRadius": 8,
+                "spacing": 2,
+            }],
+        },
+        "options": {
+            "cutout": "72%",
+            "layout": {"padding": 8},
+            "plugins": {
+                "legend": {
+                    "position": "bottom",
+                    "labels": {
+                        "usePointStyle": True, "pointStyle": "circle",
+                        "padding": 16, "color": "#6b7280",
+                        "font": {"size": 13, "weight": "600"},
+                    },
+                },
+                "doughnutlabel": {
+                    "labels": [
+                        {"text": f"\u2212{percent:.0f}%", "color": "#059669",
+                         "font": {"size": 42, "weight": "bold"}},
+                        {"text": "fewer rules", "color": "#9ca3af", "font": {"size": 14}},
+                    ]
+                },
+            },
+        },
+    }
+    chart_url = "https://quickchart.io/chart?bkg=transparent&w=460&h=300&v=4&c=" + urllib.parse.quote(
+        json.dumps(chart, separators=(",", ":")), safe=""
+    )
 
     stats = [
-        badge("sources", f"{total:,} rules", "informational"),
-        badge("merged", f"{merged:,} rules", "success"),
-        badge("removed", f"{removed:,} ({percent:.1f}%)", "lightgrey"),
+        f'<p align="center"><img src="{chart_url}" alt="Reduction: {percent:.1f}% fewer rules than the sum of its sources" width="460"></p>',
         "",
-        f"`{bar}` **{percent:.1f}%** smaller than the sum of its sources.",
-        "",
-        "| | Rules |",
-        "| --- | ---: |",
-        f"| Sum of all sources | {total:,} |",
-        f"| Merged list | **{merged:,}** |",
-        f"| Removed (duplicates, redundant subdomains, exclusions) | {removed:,} (**{percent:.1f}%**) |",
+        "| Rules | |",
+        "| ---: | --- |",
+        f"| {total:,} | Sum of all sources |",
+        f"| **{merged:,}** | Merged list |",
+        f"| {removed:,} (**{percent:.1f}%**) | Removed (duplicates, redundant subdomains, exclusions) |",
     ]
 
     source_table = [

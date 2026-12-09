@@ -2,11 +2,12 @@ name: Update blocklist
 
 on:
   schedule:
-    # Three times a day, shortly after upstream's own builds
-    # (HaGeZi ~23:00/08:00/15:00 UTC, my DoH list ~00:00/09:00/16:00 UTC).
-    - cron: "7 0 * * *"
-    - cron: "7 9 * * *"
-    - cron: "7 16 * * *"
+    # Three times a day, after upstream's own builds. HaGeZi lands around
+    # 23:00/08:00/15:00 UTC and the DoH list syncs at 00:07/09:07/16:07 UTC;
+    # :14 leaves a margin so this build picks up the latest DoH list.
+    - cron: "14 0 * * *"
+    - cron: "14 9 * * *"
+    - cron: "14 16 * * *"
   workflow_dispatch:
   push:
     branches: [main]
