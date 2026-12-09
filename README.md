@@ -21,16 +21,16 @@ If you already use any of the [sources](#sources) individually, remove them. The
 
 <!-- stats:start -->
 ![sources](https://img.shields.io/badge/sources-732%2C366%20rules-informational)
-![merged](https://img.shields.io/badge/merged-512%2C986%20rules-success)
-![removed](https://img.shields.io/badge/removed-219%2C380%20%2830.0%25%29-lightgrey)
+![merged](https://img.shields.io/badge/merged-514%2C026%20rules-success)
+![removed](https://img.shields.io/badge/removed-218%2C340%20%2829.8%25%29-lightgrey)
 
-`██████████████░░░░░░` **30.0%** smaller than the sum of its sources.
+`██████████████░░░░░░` **29.8%** smaller than the sum of its sources.
 
 | | Rules |
 | --- | ---: |
 | Sum of all sources | 732,366 |
-| Merged list | **512,986** |
-| Removed (duplicates, redundant subdomains, exclusions) | 219,380 (**30.0%**) |
+| Merged list | **514,026** |
+| Removed (duplicates, redundant subdomains, exclusions) | 218,340 (**29.8%**) |
 <!-- stats:end -->
 
 ## Sources
