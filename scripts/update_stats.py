@@ -1,9 +1,9 @@
 """Write the source list and blocklist size statistics into README.md between their markers."""
 
 import json
+import math
 import re
 import sys
-import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "configuration.json"
 OUTPUT = ROOT / "dist" / "blocklist-main.txt"
 README = ROOT / "README.md"
+CHART = ROOT / "assets" / "reduction.svg"
 TITLE = re.compile(r"^[!#]\s*Title\s*:\s*(.+)$", re.IGNORECASE)
 LICENSE = re.compile(r"^[!#]\s*License\s*:\s*(\S+)", re.IGNORECASE)
 # (texts that must all appear near the top of the license file, short name)
@@ -62,6 +63,97 @@ def source_repo(url):
     if not match:
         return None
     return f"https://github.com/{match.group(1)}/{match.group(2)}"
+
+
+def render_chart(total, merged, removed, percent):
+    """Return an SVG card: a gradient ring of kept rules plus a kept/removed bar.
+
+    The card has its own dark background, so it looks the same on GitHub's light
+    and dark themes.
+    """
+    w, h = 820, 300
+    cx, cy, r, stroke = 150, 150, 92, 22
+    circ = 2 * math.pi * r
+    kept_share = merged / total if total else 0
+    gap = 6  # px of empty ring between the two arcs (round caps eat into it)
+    kept_len = max(circ * kept_share - gap - stroke, 0)
+    removed_len = max(circ * (1 - kept_share) - gap - stroke, 0)
+    removed_offset = -(circ * kept_share + gap / 2 + stroke / 2)
+
+    bx, by, bw, bh = 330, 150, 440, 26
+    kept_w = bw * kept_share
+
+    def row(y, color, label, value, note=""):
+        note_svg = f'<tspan class="muted"> {note}</tspan>' if note else ""
+        return (
+            f'<circle cx="{bx + 6}" cy="{y - 5}" r="6" fill="{color}"/>'
+            f'<text x="{bx + 22}" y="{y}" class="label">{label}</text>'
+            f'<text x="{bx + bw}" y="{y}" class="value" text-anchor="end">{value}{note_svg}</text>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Merged list: {merged:,} of {total:,} rules, {percent:.1f}% removed">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="kept" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="0.55" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#334155"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="3"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <style>
+    text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
+    .big {{ font-size: 34px; font-weight: 800; fill: #f8fafc; letter-spacing: -1px; }}
+    .sub {{ font-size: 13px; fill: #94a3b8; letter-spacing: 2px; }}
+    .title {{ font-size: 13px; font-weight: 700; fill: #94a3b8; letter-spacing: 3px; }}
+    .headline {{ font-size: 26px; font-weight: 700; fill: #f8fafc; }}
+    .accent {{ fill: url(#kept); }}
+    .label {{ font-size: 15px; fill: #cbd5e1; }}
+    .value {{ font-size: 15px; font-weight: 700; fill: #f8fafc; }}
+    .muted {{ font-weight: 400; fill: #94a3b8; }}
+  </style>
+
+  <clipPath id="card"><rect width="{w}" height="{h}" rx="20"/></clipPath>
+  <g clip-path="url(#card)">
+    <rect width="{w}" height="{h}" fill="url(#bg)"/>
+    <circle cx="{w - 60}" cy="40" r="120" fill="#818cf8" opacity="0.08"/>
+    <circle cx="{w - 180}" cy="{h + 40}" r="110" fill="#34d399" opacity="0.05"/>
+    <circle cx="{cx}" cy="{cy}" r="{r + 40}" fill="url(#glow)"/>
+  </g>
+
+  <g transform="rotate(-90 {cx} {cy})" fill="none" stroke-linecap="round" stroke-width="{stroke}">
+    <circle cx="{cx}" cy="{cy}" r="{r}" stroke="#1e293b" stroke-linecap="butt"/>
+    <circle cx="{cx}" cy="{cy}" r="{r}" stroke="#475569" stroke-dasharray="{removed_len:.2f} {circ:.2f}" stroke-dashoffset="{removed_offset:.2f}"/>
+    <circle cx="{cx}" cy="{cy}" r="{r}" stroke="url(#kept)" filter="url(#soft)" opacity="0.6" stroke-dasharray="{kept_len:.2f} {circ:.2f}" stroke-dashoffset="{-(gap / 2 + stroke / 2):.2f}"/>
+    <circle cx="{cx}" cy="{cy}" r="{r}" stroke="url(#kept)" stroke-dasharray="{kept_len:.2f} {circ:.2f}" stroke-dashoffset="{-(gap / 2 + stroke / 2):.2f}"/>
+  </g>
+  <text x="{cx}" y="{cy + 8}" text-anchor="middle" class="big">&#8722;{percent:.1f}%</text>
+  <text x="{cx}" y="{cy + 34}" text-anchor="middle" class="sub">FEWER RULES</text>
+
+  <text x="{bx}" y="64" class="title">REDUCTION</text>
+  <text x="{bx}" y="104" class="headline"><tspan class="accent">{merged:,}</tspan> rules left of {total:,}</text>
+
+  <rect x="{bx}" y="{by - bh / 2}" width="{bw}" height="{bh}" rx="{bh / 2}" fill="url(#hatch)"/>
+  <rect x="{bx}" y="{by - bh / 2}" width="{kept_w:.2f}" height="{bh}" rx="{bh / 2}" fill="url(#kept)"/>
+
+  {row(214, "url(#kept)", "Merged list", f"{merged:,}", f"({100 - percent:.1f}%)")}
+  {row(246, "#64748b", "Removed (duplicates, redundant rules)", f"{removed:,}", f"({percent:.1f}%)")}
+  {row(278, "#334155", "Sum of all sources", f"{total:,}")}
+</svg>
+"""
 
 
 def count_rules(lines):
@@ -143,53 +235,12 @@ def main():
     removed = total - merged
     percent = removed / total * 100 if total else 0
 
-    # Doughnut chart (QuickChart, rendered as a PNG so it shows in the README).
-    # The merged slice uses a green gradient, the removed slice a muted grey one;
-    # rounded, spaced segments on a transparent background read well on GitHub's
-    # light and dark themes. The centre shows the reduction, big and bold.
-    merged_fill = "getGradientFillHelper('vertical', ['#6ee7b7', '#059669'])"
-    removed_fill = "getGradientFillHelper('vertical', ['#eef1f4', '#c7cdd4'])"
-    chart = {
-        "type": "doughnut",
-        "data": {
-            "labels": [f"Merged \u00b7 {100 - percent:.1f}%", f"Removed \u00b7 {percent:.1f}%"],
-            "datasets": [{
-                "data": [merged, removed],
-                "backgroundColor": [merged_fill, removed_fill],
-                "borderColor": "rgba(0,0,0,0)",
-                "borderWidth": 3,
-                "borderRadius": 8,
-                "spacing": 2,
-            }],
-        },
-        "options": {
-            "cutout": "72%",
-            "layout": {"padding": 8},
-            "plugins": {
-                "legend": {
-                    "position": "bottom",
-                    "labels": {
-                        "usePointStyle": True, "pointStyle": "circle",
-                        "padding": 16, "color": "#6b7280",
-                        "font": {"size": 13, "weight": "600"},
-                    },
-                },
-                "doughnutlabel": {
-                    "labels": [
-                        {"text": f"\u2212{percent:.0f}%", "color": "#059669",
-                         "font": {"size": 42, "weight": "bold"}},
-                        {"text": "fewer rules", "color": "#9ca3af", "font": {"size": 14}},
-                    ]
-                },
-            },
-        },
-    }
-    chart_url = "https://quickchart.io/chart?bkg=transparent&w=460&h=300&v=4&c=" + urllib.parse.quote(
-        json.dumps(chart, separators=(",", ":")), safe=""
-    )
+    CHART.parent.mkdir(exist_ok=True)
+    CHART.write_text(render_chart(total, merged, removed, percent), encoding="utf-8")
 
     stats = [
-        f'<p align="center"><img src="{chart_url}" alt="Reduction: {percent:.1f}% fewer rules than the sum of its sources" width="460"></p>',
+        f'<p align="center"><img src="{CHART.relative_to(ROOT).as_posix()}" '
+        f'alt="Merged list: {merged:,} rules, {percent:.1f}% fewer than the sum of its sources" width="820"></p>',
         "",
         "| Rules | |",
         "| ---: | --- |",

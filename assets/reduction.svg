@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" role="img" aria-label="Merged list: 514,127 of 732,468 rules, 29.8% removed">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="kept" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="0.55" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#334155"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="3"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .big { font-size: 34px; font-weight: 800; fill: #f8fafc; letter-spacing: -1px; }
+    .sub { font-size: 13px; fill: #94a3b8; letter-spacing: 2px; }
+    .title { font-size: 13px; font-weight: 700; fill: #94a3b8; letter-spacing: 3px; }
+    .headline { font-size: 26px; font-weight: 700; fill: #f8fafc; }
+    .accent { fill: url(#kept); }
+    .label { font-size: 15px; fill: #cbd5e1; }
+    .value { font-size: 15px; font-weight: 700; fill: #f8fafc; }
+    .muted { font-weight: 400; fill: #94a3b8; }
+  </style>
+
+  <clipPath id="card"><rect width="820" height="300" rx="20"/></clipPath>
+  <g clip-path="url(#card)">
+    <rect width="820" height="300" fill="url(#bg)"/>
+    <circle cx="760" cy="40" r="120" fill="#818cf8" opacity="0.08"/>
+    <circle cx="640" cy="340" r="110" fill="#34d399" opacity="0.05"/>
+    <circle cx="150" cy="150" r="132" fill="url(#glow)"/>
+  </g>
+
+  <g transform="rotate(-90 150 150)" fill="none" stroke-linecap="round" stroke-width="22">
+    <circle cx="150" cy="150" r="92" stroke="#1e293b" stroke-linecap="butt"/>
+    <circle cx="150" cy="150" r="92" stroke="#475569" stroke-dasharray="144.31 578.05" stroke-dashoffset="-419.74"/>
+    <circle cx="150" cy="150" r="92" stroke="url(#kept)" filter="url(#soft)" opacity="0.6" stroke-dasharray="377.74 578.05" stroke-dashoffset="-14.00"/>
+    <circle cx="150" cy="150" r="92" stroke="url(#kept)" stroke-dasharray="377.74 578.05" stroke-dashoffset="-14.00"/>
+  </g>
+  <text x="150" y="158" text-anchor="middle" class="big">&#8722;29.8%</text>
+  <text x="150" y="184" text-anchor="middle" class="sub">FEWER RULES</text>
+
+  <text x="330" y="64" class="title">REDUCTION</text>
+  <text x="330" y="104" class="headline"><tspan class="accent">514,127</tspan> rules left of 732,468</text>
+
+  <rect x="330" y="137.0" width="440" height="26" rx="13.0" fill="url(#hatch)"/>
+  <rect x="330" y="137.0" width="308.84" height="26" rx="13.0" fill="url(#kept)"/>
+
+  <circle cx="336" cy="209" r="6" fill="url(#kept)"/><text x="352" y="214" class="label">Merged list</text><text x="770" y="214" class="value" text-anchor="end">514,127<tspan class="muted"> (70.2%)</tspan></text>
+  <circle cx="336" cy="241" r="6" fill="#64748b"/><text x="352" y="246" class="label">Removed (duplicates, redundant rules)</text><text x="770" y="246" class="value" text-anchor="end">218,341<tspan class="muted"> (29.8%)</tspan></text>
+  <circle cx="336" cy="273" r="6" fill="#334155"/><text x="352" y="278" class="label">Sum of all sources</text><text x="770" y="278" class="value" text-anchor="end">732,468</text>
+</svg>

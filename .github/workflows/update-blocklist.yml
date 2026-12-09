@@ -64,4 +64,4 @@ jobs:
       - uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: Update blocklist ${{ env.BUILD_DATE }}
-          file_pattern: dist/blocklist-main.txt README.md
+          file_pattern: dist/blocklist-main.txt README.md assets/reduction.svg
