@@ -20,13 +20,13 @@ If you already use any of the [sources](#sources) individually, remove them. The
 ## Reduction
 
 <!-- stats:start -->
-<p align="center"><img src="https://quickchart.io/chart?bkg=transparent&w=460&h=300&v=4&c=%7B%22type%22%3A%22doughnut%22%2C%22data%22%3A%7B%22labels%22%3A%5B%22Merged%20%5Cu00b7%2070.2%25%22%2C%22Removed%20%5Cu00b7%2029.8%25%22%5D%2C%22datasets%22%3A%5B%7B%22data%22%3A%5B514026%2C218442%5D%2C%22backgroundColor%22%3A%5B%22getGradientFillHelper%28%27vertical%27%2C%20%5B%27%236ee7b7%27%2C%20%27%23059669%27%5D%29%22%2C%22getGradientFillHelper%28%27vertical%27%2C%20%5B%27%23eef1f4%27%2C%20%27%23c7cdd4%27%5D%29%22%5D%2C%22borderColor%22%3A%22rgba%280%2C0%2C0%2C0%29%22%2C%22borderWidth%22%3A3%2C%22borderRadius%22%3A8%2C%22spacing%22%3A2%7D%5D%7D%2C%22options%22%3A%7B%22cutout%22%3A%2272%25%22%2C%22layout%22%3A%7B%22padding%22%3A8%7D%2C%22plugins%22%3A%7B%22legend%22%3A%7B%22position%22%3A%22bottom%22%2C%22labels%22%3A%7B%22usePointStyle%22%3Atrue%2C%22pointStyle%22%3A%22circle%22%2C%22padding%22%3A16%2C%22color%22%3A%22%236b7280%22%2C%22font%22%3A%7B%22size%22%3A13%2C%22weight%22%3A%22600%22%7D%7D%7D%2C%22doughnutlabel%22%3A%7B%22labels%22%3A%5B%7B%22text%22%3A%22%5Cu221230%25%22%2C%22color%22%3A%22%23059669%22%2C%22font%22%3A%7B%22size%22%3A42%2C%22weight%22%3A%22bold%22%7D%7D%2C%7B%22text%22%3A%22fewer%20rules%22%2C%22color%22%3A%22%239ca3af%22%2C%22font%22%3A%7B%22size%22%3A14%7D%7D%5D%7D%7D%7D%7D" alt="Reduction: 29.8% fewer rules than the sum of its sources" width="460"></p>
+<p align="center"><img src="https://quickchart.io/chart?bkg=transparent&w=460&h=300&v=4&c=%7B%22type%22%3A%22doughnut%22%2C%22data%22%3A%7B%22labels%22%3A%5B%22Merged%20%5Cu00b7%2070.2%25%22%2C%22Removed%20%5Cu00b7%2029.8%25%22%5D%2C%22datasets%22%3A%5B%7B%22data%22%3A%5B514127%2C218341%5D%2C%22backgroundColor%22%3A%5B%22getGradientFillHelper%28%27vertical%27%2C%20%5B%27%236ee7b7%27%2C%20%27%23059669%27%5D%29%22%2C%22getGradientFillHelper%28%27vertical%27%2C%20%5B%27%23eef1f4%27%2C%20%27%23c7cdd4%27%5D%29%22%5D%2C%22borderColor%22%3A%22rgba%280%2C0%2C0%2C0%29%22%2C%22borderWidth%22%3A3%2C%22borderRadius%22%3A8%2C%22spacing%22%3A2%7D%5D%7D%2C%22options%22%3A%7B%22cutout%22%3A%2272%25%22%2C%22layout%22%3A%7B%22padding%22%3A8%7D%2C%22plugins%22%3A%7B%22legend%22%3A%7B%22position%22%3A%22bottom%22%2C%22labels%22%3A%7B%22usePointStyle%22%3Atrue%2C%22pointStyle%22%3A%22circle%22%2C%22padding%22%3A16%2C%22color%22%3A%22%236b7280%22%2C%22font%22%3A%7B%22size%22%3A13%2C%22weight%22%3A%22600%22%7D%7D%7D%2C%22doughnutlabel%22%3A%7B%22labels%22%3A%5B%7B%22text%22%3A%22%5Cu221230%25%22%2C%22color%22%3A%22%23059669%22%2C%22font%22%3A%7B%22size%22%3A42%2C%22weight%22%3A%22bold%22%7D%7D%2C%7B%22text%22%3A%22fewer%20rules%22%2C%22color%22%3A%22%239ca3af%22%2C%22font%22%3A%7B%22size%22%3A14%7D%7D%5D%7D%7D%7D%7D" alt="Reduction: 29.8% fewer rules than the sum of its sources" width="460"></p>
 
 | Rules | |
 | ---: | --- |
 | 732,468 | Sum of all sources |
-| **514,026** | Merged list |
-| 218,442 (**29.8%**) | Removed (duplicates, redundant subdomains, exclusions) |
+| **514,127** | Merged list |
+| 218,341 (**29.8%**) | Removed (duplicates, redundant subdomains, exclusions) |
 <!-- stats:end -->
 
 ## Sources
