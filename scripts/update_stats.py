@@ -149,9 +149,9 @@ def render_chart(total, merged, removed, percent):
   <rect x="{bx}" y="{by - bh / 2}" width="{bw}" height="{bh}" rx="{bh / 2}" fill="url(#hatch)"/>
   <rect x="{bx}" y="{by - bh / 2}" width="{kept_w:.2f}" height="{bh}" rx="{bh / 2}" fill="url(#kept)"/>
 
+  {row(278, "#334155", "Sum of all sources", f"{total:,}", f"({100}%)")}
+  {row(246, "#64748b", "Removed (duplicates, redundant rules)", f"{removed:,}", f"({percent:.1f}%)")}  
   {row(214, "url(#kept)", "Merged list", f"{merged:,}", f"({100 - percent:.1f}%)")}
-  {row(246, "#64748b", "Removed (duplicates, redundant rules)", f"{removed:,}", f"({percent:.1f}%)")}
-  {row(278, "#334155", "Sum of all sources", f"{total:,}")}
 </svg>
 """
 
@@ -241,12 +241,6 @@ def main():
     stats = [
         f'<p align="center"><img src="{CHART.relative_to(ROOT).as_posix()}" '
         f'alt="Merged list: {merged:,} rules, {percent:.1f}% fewer than the sum of its sources" width="820"></p>',
-        "",
-        "| Rules | |",
-        "| ---: | --- |",
-        f"| {total:,} | Sum of all sources |",
-        f"| **{merged:,}** | Merged list |",
-        f"| {removed:,} (**{percent:.1f}%**) | Removed (duplicates, redundant subdomains, exclusions) |",
     ]
 
     source_table = [

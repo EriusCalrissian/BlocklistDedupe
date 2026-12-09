@@ -21,12 +21,6 @@ If you already use any of the [sources](#sources) individually, remove them. The
 
 <!-- stats:start -->
 <p align="center"><img src="assets/reduction.svg" alt="Merged list: 514,127 rules, 29.8% fewer than the sum of its sources" width="820"></p>
-
-| Rules | |
-| ---: | --- |
-| 732,468 | Sum of all sources |
-| **514,127** | Merged list |
-| 218,341 (**29.8%**) | Removed (duplicates, redundant subdomains, exclusions) |
 <!-- stats:end -->
 
 ## Sources
