@@ -84,11 +84,12 @@ def render_chart(total, merged, removed, percent):
     kept_w = bw * kept_share
 
     def row(y, color, label, value, note=""):
-        note_svg = f'<tspan class="muted"> {note}</tspan>' if note else ""
+        note_text = f'<text x="{bx + bw - 4}" y="{y}" class="muted">{note}</text>' if note else ""
         return (
             f'<circle cx="{bx + 6}" cy="{y - 5}" r="6" fill="{color}"/>'
             f'<text x="{bx + 22}" y="{y}" class="label">{label}</text>'
-            f'<text x="{bx + bw}" y="{y}" class="value" text-anchor="end">{value}{note_svg}</text>'
+            f'<text x="{bx + bw - 72}" y="{y}" class="value" text-anchor="end">{value}</text>'
+            f'{note_text}'
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Merged list: {merged:,} of {total:,} rules, {percent:.1f}% removed">
@@ -149,9 +150,9 @@ def render_chart(total, merged, removed, percent):
   <rect x="{bx}" y="{by - bh / 2}" width="{bw}" height="{bh}" rx="{bh / 2}" fill="url(#hatch)"/>
   <rect x="{bx}" y="{by - bh / 2}" width="{kept_w:.2f}" height="{bh}" rx="{bh / 2}" fill="url(#kept)"/>
 
-  {row(278, "#334155", "Sum of all sources", f"{total:,}", f"({100}%)")}
-  {row(246, "#64748b", "Removed (duplicates, redundant rules)", f"{removed:,}", f"({percent:.1f}%)")}  
-  {row(214, "url(#kept)", "Merged list", f"{merged:,}", f"({100 - percent:.1f}%)")}
+  {row(214, "#334155", "Sum of all sources", f"{total:,}", f"({100}%)")}
+  {row(246, "#64748b", "Removed (duplicates, redundant rules)", f"{removed:,}", f"({percent:.1f}%)")}
+  {row(278, "url(#kept)", "Merged list", f"{merged:,}", f"({100 - percent:.1f}%)")}
 </svg>
 """
 
