@@ -1,4 +1,4 @@
-"""Write the source list and blocklist size statistics into README.md between their markers."""
+﻿"""Write the source list and blocklist size statistics into README.md between their markers."""
 
 import json
 import math
@@ -84,11 +84,14 @@ def render_chart(total, merged, removed, percent):
     kept_w = bw * kept_share
 
     def row(y, color, label, value, note=""):
-        note_svg = f'<tspan class="muted"> {note}</tspan>' if note else ""
+        # Two right-aligned columns that end inside the bar width: rule count, then percentage.
+        # Numbers end at one x, percentages start at one x, so the "(" lines up.
+        note_svg = f'<text x="{bx + bw - 54}" y="{y}" class="value muted">{note}</text>' if note else ""
         return (
             f'<circle cx="{bx + 6}" cy="{y - 5}" r="6" fill="{color}"/>'
             f'<text x="{bx + 22}" y="{y}" class="label">{label}</text>'
-            f'<text x="{bx + bw}" y="{y}" class="value" text-anchor="end">{value}{note_svg}</text>'
+            f'<text x="{bx + bw - 60}" y="{y}" class="value" text-anchor="end">{value}</text>'
+            f'{note_svg}'
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Merged list: {merged:,} of {total:,} rules, {percent:.1f}% removed">
@@ -122,7 +125,7 @@ def render_chart(total, merged, removed, percent):
     .headline {{ font-size: 26px; font-weight: 700; fill: #f8fafc; }}
     .accent {{ fill: url(#kept); }}
     .label {{ font-size: 15px; fill: #cbd5e1; }}
-    .value {{ font-size: 15px; font-weight: 700; fill: #f8fafc; }}
+    .value {{ font-size: 15px; font-weight: 700; fill: #f8fafc; font-variant-numeric: tabular-nums; }}
     .muted {{ font-weight: 400; fill: #94a3b8; }}
   </style>
 
@@ -140,7 +143,7 @@ def render_chart(total, merged, removed, percent):
     <circle cx="{cx}" cy="{cy}" r="{r}" stroke="url(#kept)" filter="url(#soft)" opacity="0.6" stroke-dasharray="{kept_len:.2f} {circ:.2f}" stroke-dashoffset="{-(gap / 2 + stroke / 2):.2f}"/>
     <circle cx="{cx}" cy="{cy}" r="{r}" stroke="url(#kept)" stroke-dasharray="{kept_len:.2f} {circ:.2f}" stroke-dashoffset="{-(gap / 2 + stroke / 2):.2f}"/>
   </g>
-  <text x="{cx}" y="{cy + 8}" text-anchor="middle" class="big">&#8722;{percent:.1f}%</text>
+  <text x="{cx}" y="{cy + 8}" text-anchor="middle" class="big">{percent:.1f}%</text>
   <text x="{cx}" y="{cy + 34}" text-anchor="middle" class="sub">FEWER RULES</text>
 
   <text x="{bx}" y="64" class="title">REDUCTION</text>
