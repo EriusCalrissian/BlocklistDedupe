@@ -56,7 +56,7 @@
   <rect x="330" y="137.0" width="440" height="26" rx="13.0" fill="url(#hatch)"/>
   <rect x="330" y="137.0" width="309.63" height="26" rx="13.0" fill="url(#kept)"/>
 
-  <circle cx="336" cy="209" r="6" fill="#334155"/><text x="352" y="214" class="label">Sum of all sources</text><text x="698" y="214" class="value" text-anchor="end">732,691</text><text x="766" y="214" class="muted">(100%)</text>
-  <circle cx="336" cy="241" r="6" fill="#64748b"/><text x="352" y="246" class="label">Removed (duplicates, redundant rules)</text><text x="698" y="246" class="value" text-anchor="end">217,095</text><text x="766" y="246" class="muted">(29.6%)</text>
-  <circle cx="336" cy="273" r="6" fill="url(#kept)"/><text x="352" y="278" class="label">Merged list</text><text x="698" y="278" class="value" text-anchor="end">515,596</text><text x="766" y="278" class="muted">(70.4%)</text>
+  <circle cx="336" cy="209" r="6" fill="#334155"/><text x="352" y="214" class="label">Sum of all sources</text><text x="770" y="214" class="value" text-anchor="end">732,691<tspan class="muted"> (100%)</tspan></text>
+  <circle cx="336" cy="241" r="6" fill="#64748b"/><text x="352" y="246" class="label">Removed (duplicates, redundant rules)</text><text x="770" y="246" class="value" text-anchor="end">217,095<tspan class="muted"> (29.6%)</tspan></text>
+  <circle cx="336" cy="273" r="6" fill="url(#kept)"/><text x="352" y="278" class="label">Merged list</text><text x="770" y="278" class="value" text-anchor="end">515,596<tspan class="muted"> (70.4%)</tspan></text>
 </svg>
