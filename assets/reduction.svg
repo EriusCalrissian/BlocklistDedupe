@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" role="img" aria-label="Merged list: 518,718 of 734,603 rules, 29.4% removed">
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" role="img" aria-label="Merged list: 520,751 of 737,334 rules, 29.4% removed">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0f172a"/>
@@ -43,20 +43,20 @@
 
   <g transform="rotate(-90 150 150)" fill="none" stroke-linecap="round" stroke-width="22">
     <circle cx="150" cy="150" r="92" stroke="#1e293b" stroke-linecap="butt"/>
-    <circle cx="150" cy="150" r="92" stroke="#475569" stroke-dasharray="141.88 578.05" stroke-dashoffset="-422.17"/>
-    <circle cx="150" cy="150" r="92" stroke="url(#kept)" filter="url(#soft)" opacity="0.6" stroke-dasharray="380.17 578.05" stroke-dashoffset="-14.00"/>
-    <circle cx="150" cy="150" r="92" stroke="url(#kept)" stroke-dasharray="380.17 578.05" stroke-dashoffset="-14.00"/>
+    <circle cx="150" cy="150" r="92" stroke="#475569" stroke-dasharray="141.80 578.05" stroke-dashoffset="-422.26"/>
+    <circle cx="150" cy="150" r="92" stroke="url(#kept)" filter="url(#soft)" opacity="0.6" stroke-dasharray="380.26 578.05" stroke-dashoffset="-14.00"/>
+    <circle cx="150" cy="150" r="92" stroke="url(#kept)" stroke-dasharray="380.26 578.05" stroke-dashoffset="-14.00"/>
   </g>
   <text x="150" y="158" text-anchor="middle" class="big">29.4%</text>
   <text x="150" y="184" text-anchor="middle" class="sub">FEWER RULES</text>
 
   <text x="330" y="64" class="title">REDUCTION</text>
-  <text x="330" y="104" class="headline"><tspan class="accent">518,718</tspan> rules left of 734,603</text>
+  <text x="330" y="104" class="headline"><tspan class="accent">520,751</tspan> rules left of 737,334</text>
 
   <rect x="330" y="137.0" width="440" height="26" rx="13.0" fill="url(#hatch)"/>
-  <rect x="330" y="137.0" width="310.69" height="26" rx="13.0" fill="url(#kept)"/>
+  <rect x="330" y="137.0" width="310.76" height="26" rx="13.0" fill="url(#kept)"/>
 
-  <circle cx="336" cy="209" r="6" fill="#334155"/><text x="352" y="214" class="label">Sum of all sources</text><text x="710" y="214" class="value" text-anchor="end">734,603</text><text x="716" y="214" class="value muted">(100%)</text>
-  <circle cx="336" cy="241" r="6" fill="#64748b"/><text x="352" y="246" class="label">Removed (duplicates, redundant rules)</text><text x="710" y="246" class="value" text-anchor="end">215,885</text><text x="716" y="246" class="value muted">(29.4%)</text>
-  <circle cx="336" cy="273" r="6" fill="url(#kept)"/><text x="352" y="278" class="label">Merged list</text><text x="710" y="278" class="value" text-anchor="end">518,718</text><text x="716" y="278" class="value muted">(70.6%)</text>
+  <circle cx="336" cy="209" r="6" fill="#334155"/><text x="352" y="214" class="label">Sum of all sources</text><text x="710" y="214" class="value" text-anchor="end">737,334</text><text x="716" y="214" class="value muted">(100%)</text>
+  <circle cx="336" cy="241" r="6" fill="#64748b"/><text x="352" y="246" class="label">Removed (duplicates, redundant rules)</text><text x="710" y="246" class="value" text-anchor="end">216,583</text><text x="716" y="246" class="value muted">(29.4%)</text>
+  <circle cx="336" cy="273" r="6" fill="url(#kept)"/><text x="352" y="278" class="label">Merged list</text><text x="710" y="278" class="value" text-anchor="end">520,751</text><text x="716" y="278" class="value muted">(70.6%)</text>
 </svg>
