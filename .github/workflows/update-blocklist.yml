@@ -61,7 +61,44 @@ jobs:
       - name: Set commit date
         run: echo "BUILD_DATE=$(date -u +%Y-%m-%d)" >> "$GITHUB_ENV"
 
-      - uses: stefanzweifel/git-auto-commit-action@v7
+      - name: Commit generated files
+        id: commit
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: Update blocklist ${{ env.BUILD_DATE }}
           file_pattern: dist/blocklist-main.txt README.md assets/reduction.svg
+
+      - name: Determine changed URLs to purge
+        if: steps.commit.outputs.changes_detected == 'true'
+        id: purge_urls
+        shell: bash
+        run: |
+          base="https://cdn.jsdelivr.net/gh/${{ github.repository }}@latest"
+
+          mapfile -t files < <(
+            git diff --name-only HEAD^ HEAD -- dist \
+              | grep -E '\.(txt|pac|json)$' || true
+          )
+
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "urls=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          printf 'urls=' >> "$GITHUB_OUTPUT"
+          printf '%s\n' "${files[@]}" \
+            | sed "s#^#${base}/#" \
+            | paste -sd, - >> "$GITHUB_OUTPUT"
+
+      - name: Wait before CDN purge
+        if: steps.purge_urls.outputs.urls != ''
+        shell: bash
+        run: sleep 240
+
+      - name: Purge CDN cache
+        if: steps.purge_urls.outputs.urls != ''
+        uses: hagezi/purge-jsdelivr-cache@v1.1.1
+        continue-on-error: true
+        with:
+          url: ${{ steps.purge_urls.outputs.urls }}
+          attempts: 5

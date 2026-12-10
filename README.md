@@ -9,11 +9,13 @@ Many popular lists overlap heavily. Merging them with [HostlistCompiler](https:/
 
 ## Quick start
 
-In AdGuard Home, open **Filters → DNS blocklists → Add blocklist → Add a custom list** and paste:
+In AdGuard Home, open **Filters → DNS blocklists → Add blocklist → Add a custom list** and paste the recommended jsDelivr URL:
 
 ```text
-https://raw.githubusercontent.com/EriusCalrissian/BlocklistDedupe/main/dist/blocklist-main.txt
+https://cdn.jsdelivr.net/gh/EriusCalrissian/BlocklistDedupe@latest/dist/blocklist-main.txt
 ```
+
+The workflow purges this URL from jsDelivr after every list update. If jsDelivr is unavailable, use the [GitHub Raw URL](https://raw.githubusercontent.com/EriusCalrissian/BlocklistDedupe/main/dist/blocklist-main.txt) as a fallback.
 
 If you already use any of the [sources](#sources) individually, remove them. They are all included.
 
