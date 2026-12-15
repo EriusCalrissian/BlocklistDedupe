@@ -22,7 +22,7 @@ If you already use any of the [sources](#sources) individually, remove them. The
 ## Reduction
 
 <!-- stats:start -->
-<p align="center"><img src="assets/reduction.svg" alt="Merged list: 551,755 rules, 28.2% fewer than the sum of its sources" width="820"></p>
+<p align="center"><img src="assets/reduction.svg" alt="Merged list: 552,045 rules, 28.1% fewer than the sum of its sources" width="820"></p>
 <!-- stats:end -->
 
 ## Sources
@@ -32,7 +32,7 @@ If you already use any of the [sources](#sources) individually, remove them. The
 | ---: | --- | --- | --- | --- |
 | 289,490 | [HaGeZi's Threat Intelligence Feeds - medium version (best for browser/mobile ad blockers)](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt) | [Link](https://github.com/hagezi/dns-blocklists#tifmedium) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) |
 | 238,409 | [HaGeZi's Multi PRO - extended protection (recommended)](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt) | [Link](https://github.com/hagezi/dns-blocklists#pro) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) |
-| 217,136 | [oisd big](https://big.oisd.nl/) | [Link](https://oisd.nl/setup/adguardhome) | adblock | [GPL-3.0](https://oisd.nl/faq#license) |
+| 217,255 | [oisd big](https://big.oisd.nl/) | [Link](https://oisd.nl/setup/adguardhome) | adblock | [GPL-3.0](https://oisd.nl/faq#license) |
 | 12,564 | [AntiMalwareAdGuardHome.txt](https://raw.githubusercontent.com/DandelionSprout/adfilt/refs/heads/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareAdGuardHome.txt) | [Link](https://github.com/DandelionSprout/adfilt) | adblock | [Dandelicence](https://github.com/DandelionSprout/adfilt/blob/master/LICENSE.md) |
 | 3,595 | [Complete Encrypted DNS Bypass Blocklist - incl. dnsbunker.org](https://raw.githubusercontent.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist/main/adblock/doh.txt) | [Link](https://github.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist) | adblock | [GPL-3.0](https://github.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist/blob/main/LICENSE) |
 | 1,888 | [HaGeZi's DynDNS - guards against dynamic DNS abuse!](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/dyndns.txt) | [Link](https://github.com/hagezi/dns-blocklists#dyndns) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) |
