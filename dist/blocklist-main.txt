@@ -3,7 +3,7 @@
 ! Description: Merged and deduplicated blocklist for AdGuard Home. Sources and their licenses: https://github.com/EriusCalrissian/BlocklistDedupe#sources
 ! Homepage: https://github.com/EriusCalrissian/BlocklistDedupe
 ! License: https://github.com/EriusCalrissian/BlocklistDedupe/blob/main/LICENSE
-! Last modified: 2026-12-16T04:22:01.918Z
+! Last modified: 2026-12-16T07:42:39.316Z
 !
 ! Compiled by @adguard/hostlist-compiler v3.0.0
 !
@@ -7033,6 +7033,7 @@
 ||accivsbott.casa^
 ||accjucvaz.in^
 ||acckalaharinet.112.2o7.net^
+||acclacongi.casa^
 ||acclaimbedtime.com^
 ||acclaimed-exchange.com^
 ||acclaimed-log.pro^
@@ -12891,6 +12892,7 @@
 ||affinity.com^
 ||affinity.net^
 ||affinitycooperunaware.com^
+||affinitypluscredit.com^
 ||affirmativebenediction.com^
 ||affirmativerakecountry.com^
 ||affirmdecay.com^
@@ -14332,6 +14334,7 @@
 ||aklmjylwvkryr.top^
 ||aklszjjafjjuq.online^
 ||akmaneio-gr.live^
+||akmanio.pro^
 ||akmebcvieapnx.website^
 ||akmekmed.com^
 ||akmemeats.com^
@@ -14702,6 +14705,7 @@
 ||aldistore.gralinexus.shop^
 ||aldistore.grenunexus.shop^
 ||aldistore.pleninexus.shop^
+||aldistore.saveninexus.shop^
 ||aldistore.slerenaglow.shop^
 ||aldistore.slitiluglow.shop^
 ||aldistore.soranunexus.shop^
@@ -25842,6 +25846,7 @@
 ||baotangchientranh.com^
 ||baothainews.info^
 ||baotuoitre.net^
+||baovhfivpzfhh.site^
 ||baoxinviec.com^
 ||baoyatu.cc^
 ||bap-gmxnetsid-fb484500709fbec4a97ca840b16f82ef5785c42.square.site^
@@ -33245,6 +33250,7 @@
 ||brightlyappliance.com^
 ||brightmaturession.com^
 ||brightmeadowsun.life^
+||brightmeshora.pro^
 ||brightmintwarrant.org^
 ||brightmintwarrant.shop^
 ||brightnestcraft.com^
@@ -41828,6 +41834,7 @@
 ||citizensgvx488.web.app^
 ||citizenshadowrequires.com^
 ||citizensmantle.com^
+||citly.me^
 ||citra2010oslo.no^
 ||citrine-tassel.shop^
 ||citroen.gr.com^
@@ -42480,6 +42487,7 @@
 ||clearsearch.net^
 ||clearshop.digital^
 ||clearstackora.info^
+||clearstackora.pro^
 ||clearswapholdance.com^
 ||cleartag.run^
 ||cleartallidorance.net^
@@ -56451,6 +56459,7 @@
 ||dlftv.org^
 ||dlfzswefybaff.website^
 ||dlgfjyfttmujj.space^
+||dlgphfmqxnysc.site^
 ||dlguehzfijdys.website^
 ||dlgzwnalpxske.site^
 ||dlh8c15zw7vfn.cloudfront.net^
@@ -57766,6 +57775,7 @@
 ||dovait.com^
 ||dovaluesa-es.com^
 ||dovaluesa-es.org^
+||dovaluesa-esp.net^
 ||dovaluesa.net^
 ||dovanko.gr^
 ||dovarynex.com^
@@ -64922,6 +64932,7 @@
 ||eur.drmartenseusales.com^
 ||eur.duvio.shop^
 ||eur.fifaeu.com^
+||eur.hokasfactory.com^
 ||eur.lowaseurope.com^
 ||eur.revops.ai^
 ||eur.rvrcstore.net^
@@ -77450,6 +77461,7 @@
 ||globalaxisbank.net^
 ||globalbank.us^
 ||globalbitfxtradesincsolution.digital^
+||globalbraxen.digital^
 ||globalbriefra.pro^
 ||globalbusiness-checkers-it.azurewebsites.net^
 ||globalbusinessbulletin.com^
@@ -81106,6 +81118,7 @@
 ||gvusi.com^
 ||gvust.net^
 ||gvvoeqokbsewm.space^
+||gvwdjhwpwivby.website^
 ||gvwjiasjlk.com^
 ||gvwm1ize88hmn5e5g.cyou^
 ||gvwzokdttbsnj.online^
@@ -82838,6 +82851,7 @@
 ||healthfamilies.biz^
 ||healthgrades.112.2o7.net^
 ||healthgridary.pro^
+||healthgridary.top^
 ||healthgridly.pro^
 ||healthhigh.co.uk^
 ||healthination.122.2o7.net^
@@ -82902,6 +82916,7 @@
 ||heartburnsurroundingcourtroom.com^
 ||heartdebts.com^
 ||heartedimmensely.com^
+||hearthgingham.shop^
 ||hearthlofteu.com^
 ||hearthow.com^
 ||hearthquiteparson.com^
@@ -90893,6 +90908,7 @@
 ||invaderelevant.com^
 ||invadermonks.com^
 ||invagbotta.casa^
+||invairepla.casa^
 ||invalpha.net^
 ||invariantly.com^
 ||invasnb.net^
@@ -95181,6 +95197,7 @@
 ||juicyhookup.com^
 ||juisiorisfkdsksd.com^
 ||jukeboxparty.de^
+||jukkaepeyfcnw.website^
 ||juklfwgznmzky.site^
 ||jukpzhvf.com^
 ||jukvelo.shop^
@@ -96670,6 +96687,7 @@
 ||kbghzv63rtjnzx3m.cyou^
 ||kbglfm.com^
 ||kbhfgtanefcxr.website^
+||kbhgyvoquqcfz.online^
 ||kbhnhrkenrxcw.website^
 ||kbhskcsiawspn.store^
 ||kbhssowtajqru.space^
@@ -103186,6 +103204,7 @@
 ||lifenetusa.com^
 ||lifenewsmax.digital^
 ||lifeng58.com^
+||lifepathway.digital^
 ||lifepolicyhelp.com^
 ||lifepolicypro.com^
 ||lifeporn.net^
@@ -115922,6 +115941,7 @@
 ||mncvjhg.com^
 ||mndsrv.com^
 ||mndvjhg.com^
+||mnejnvpxwbyil.website^
 ||mnet-ad.net^
 ||mnetads.com^
 ||mnevjhg.com^
@@ -121206,6 +121226,7 @@
 ||netcommunities.com^
 ||netcoveary.pro^
 ||netcoveika.info^
+||netcoveika.top^
 ||netcoveix.pro^
 ||netcozumler.net^
 ||netcpms.com^
@@ -122676,6 +122697,7 @@
 ||nid.thetimes.com^
 ||nidakcdk.com^
 ||nidasenerji.com^
+||nidazornica.info^
 ||nidceleste.com^
 ||niderschlagsradar.de^
 ||nidfipgitrdhj.space^
@@ -124239,6 +124261,7 @@
 ||notairesdelabaie.fr^
 ||notalyyj.com^
 ||notarat.anouarbekhouche5.workers.dev^
+||notatesssingabysses.cfd^
 ||notatkazredakcji.pro^
 ||notatkiredakcji.pro^
 ||notaverde.com^
@@ -126324,6 +126347,7 @@
 ||octob.azureedge.net^
 ||octoberfp.eastus.cloudapp.azure.com^
 ||octocasino.fr^
+||octoipdhblqks.space^
 ||octolinkcom.me^
 ||octomarket.com^
 ||octonewjs.com^
@@ -127767,6 +127791,7 @@
 ||omnurak-ro.pro^
 ||omnurak.pro^
 ||omnuvax.com^
+||omnuvax.net^
 ||omnxfvxiwnsgv.site^
 ||omoevcozeezhg.one^
 ||omontdcqvjplm.online^
@@ -127809,6 +127834,7 @@
 ||on.qobuz.com^
 ||onair-mayotte.yt^
 ||onair.yt^
+||onandasmilee.com^
 ||onanewcarkey.live^
 ||onanwhit.com^
 ||onapp.haravan.com^
@@ -129033,6 +129059,7 @@
 ||oqncedhjskaak.website^
 ||oqpelffjccmjf.space^
 ||oqphmccprsyie.site^
+||oqplatform.com^
 ||oqpozcppe.in^
 ||oqq4pjieyegm4yqiz376bf4o.cfd^
 ||oqqaagrfdsaxu.online^
@@ -131541,6 +131568,7 @@
 ||palmcasino-france.fr^
 ||palmconstructions.com^
 ||palmecapitelle.store^
+||palmetteaiguillette.shop^
 ||palmettosandpigtails.com^
 ||palmieroutlet.myshopify.com^
 ||palminktattoo.com^
@@ -133768,6 +133796,7 @@
 ||pervenche-ashlar.shop^
 ||pervenche-barege.shop^
 ||pervenche-clogoon.shop^
+||pervenche-crakow.shop^
 ||pervenche-fascia.shop^
 ||pervenche-fustian.shop^
 ||pervenche-moccasin.shop^
@@ -145323,6 +145352,7 @@
 ||quartz-crossbody.shop^
 ||quartz-pearl.com^
 ||quartzbrookcorner.shop^
+||quartzbrookdepot.shop^
 ||quartzfiles.com^
 ||quartzflowai.capital^
 ||quartzflowai.digital^
@@ -145617,6 +145647,7 @@
 ||quietbrookhill.com^
 ||quietdweller.com^
 ||quietfieldnest.life^
+||quietgrovedepot.shop^
 ||quietknowledge.com^
 ||quietleaffield.com^
 ||quietleafgarden.com^
@@ -149775,6 +149806,7 @@
 ||retrocassinos.fr^
 ||retrocrypt.com^
 ||retrofitxer.com^
+||retroforec.casa^
 ||retrofuture.fr^
 ||retrogame.de^
 ||retrojeaneshu.com^
@@ -150754,6 +150786,7 @@
 ||riptidesheen.qpon^
 ||riptow.com^
 ||riptownmedia.122.2o7.net^
+||ripudtylos.casa^
 ||riqcmkwunofjl.site^
 ||riqu2015.com^
 ||riqueazacoinlume-click.pages.dev^
@@ -155708,6 +155741,7 @@
 ||sba.about.co.kr^
 ||sbaaesvdnhqnc.online^
 ||sbagamiaot.store^
+||sbaglricon.casa^
 ||sbandpaleo.store^
 ||sbaogipghxpne.space^
 ||sbapandemicloans.com^
@@ -156108,6 +156142,7 @@
 ||scollect.17173.com^
 ||scomcluster.cxense.com^
 ||scompscomb.store^
+||sconfamars.casa^
 ||scontent.services.tvn.pl^
 ||sconvcontu.casa^
 ||sconvtrk.com^
@@ -169578,6 +169613,7 @@
 ||strisonccurve.site^
 ||stritone.site^
 ||strivegoal.digital^
+||strivemove.digital^
 ||strivensteadex.click^
 ||strivesquirrel.com^
 ||strivyx.online^
@@ -175239,6 +175275,7 @@
 ||teraovashift.site^
 ||terapiya-spb.ru^
 ||terascope.site^
+||teratproe.casa^
 ||terats.com^
 ||teraucode.site^
 ||teravavaihtuuri.net^
@@ -182807,6 +182844,7 @@
 ||truly1-atque82.cfd^
 ||truly1-aut11.cfd^
 ||truly1-aut72.cfd^
+||truly1-debitis24.cfd^
 ||truly1-dolorem26.cfd^
 ||truly1-doloremque66.cfd^
 ||truly1-ea35.cfd^
@@ -182891,6 +182929,7 @@
 ||truly4-qui51.cfd^
 ||truly4-quos73.cfd^
 ||truly4-recusandae39.cfd^
+||truly4-repellat73.cfd^
 ||truly4-sit0.cfd^
 ||truly4-sit45.cfd^
 ||truly4-sit97.cfd^
@@ -182917,6 +182956,7 @@
 ||truly5-quasi89.cfd^
 ||truly5-qui22.cfd^
 ||truly5-qui29.cfd^
+||truly5-quidem91.cfd^
 ||truly5-quo74.cfd^
 ||truly5-ut17.cfd^
 ||truly5-ut60.cfd^
@@ -182943,6 +182983,7 @@
 ||truly6-nesciunt80.cfd^
 ||truly6-non81.cfd^
 ||truly6-nostrum91.cfd^
+||truly6-omnis80.cfd^
 ||truly6-praesentium43.cfd^
 ||truly6-qui33.cfd^
 ||truly6-qui54.cfd^
@@ -186144,6 +186185,7 @@
 ||uncomfortablevacation.com^
 ||uncommonalias.com^
 ||uncommonperceived.com^
+||uncondeami.casa^
 ||unconexuvi.casa^
 ||unconsciousliteracynameless.com^
 ||unconsciousseize.com^
@@ -186647,6 +186689,7 @@
 ||unlockfilenow.com^
 ||unlockiosnow.com^
 ||unlockon.com^
+||unlockpathway.digital^
 ||unlockphone.me^
 ||unlocksimphone.com^
 ||unlocktoolpro.com^
@@ -188730,6 +188773,8 @@
 ||valorixreal.org^
 ||valorlab.info^
 ||valoro-app-shop.pages.dev^
+||valoroden.live^
+||valoroden.pro^
 ||valorodin.net^
 ||valoroduz.net^
 ||valoron-app.net^
@@ -195182,6 +195227,7 @@
 ||watchcod-nz.shop^
 ||watchdog.business^
 ||watchdog.pk^
+||watchet-barege.shop^
 ||watchet-brogue.shop^
 ||watchet-crakow.shop^
 ||watchet-curragh.shop^
@@ -198203,6 +198249,7 @@
 ||wislazyskor-pl.com^
 ||wislazyskorai.com^
 ||wislfondawa.net^
+||wislokalatarnia.pro^
 ||wisokykulas.bid^
 ||wispor.click^
 ||wispstock.shop^
@@ -207071,6 +207118,7 @@
 ||zetamarket.pages.dev^
 ||zetapatrimencia.org^
 ||zetapatrimencia.pro^
+||zetaprofitron-software.com^
 ||zetatrixu.site^
 ||zetaunit.site^
 ||zetauscope.site^
@@ -310693,7 +310741,6 @@ http://secured21.*.com/|
 ||baojingtextile.cn^
 ||baolaoton.com^
 ||baomoivn.net^
-||baovhfivpzfhh.site^
 ||bape.at^
 ||bapeoutfits.com^
 ||bapeparisshop.fr^
@@ -319335,7 +319382,6 @@ http://secured21.*.com/|
 ||dlads.cn^
 ||dlbefft.com^
 ||dldhulolw.com^
-||dlgphfmqxnysc.site^
 ||dlhd.dad^
 ||dlholzhandel.de^
 ||dllfix.cn^
@@ -326885,7 +326931,6 @@ http://secured21.*.com/|
 ||gvodieta.com^
 ||gvrsfto.bond^
 ||gvrugeri.com^
-||gvwdjhwpwivby.website^
 ||gw-dv.io^
 ||gw-dv.net^
 ||gw-dv.vip^
@@ -331200,7 +331245,6 @@ http://secured21.*.com/|
 ||juicyjacens.com^
 ||jujuismrealize.com^
 ||jukcha.com^
-||jukkaepeyfcnw.website^
 ||jukkudot.com^
 ||juku-ai-club.com^
 ||juku-ai-club.fun^
@@ -331674,7 +331718,6 @@ http://secured21.*.com/|
 ||kb56gm5z8mnwmgx59m69k.cfd^
 ||kb6.ir^
 ||kbeautyconnect.com^
-||kbhgyvoquqcfz.online^
 ||kbinrush.qpon^
 ||kbj77.com^
 ||kbkb.bet^
@@ -336420,7 +336463,6 @@ http://secured21.*.com/|
 ||mnbvpo8trk.com^
 ||mndlvr.com^
 ||mndx1.com^
-||mnejnvpxwbyil.website^
 ||mnemir.com^
 ||mnesticwiros.cfd^
 ||mng-digisubs-prod.com^
@@ -338544,7 +338586,6 @@ http://secured21.*.com/|
 ||notaealleukoma.com^
 ||notaeumconning.com^
 ||notateslinsang.com^
-||notatesssingabysses.cfd^
 ||notatnikonline.com^
 ||notchreceiptmagistrate.com^
 ||notebooknetzteileshop.de^
@@ -339014,7 +339055,6 @@ http://secured21.*.com/|
 ||octobird.com^
 ||octobre.ru^
 ||octodekipper.com^
-||octoipdhblqks.space^
 ||octopart-analytics.com^
 ||octopodouthut.cyou^
 ||octopuscosecs.com^
@@ -339344,7 +339384,6 @@ http://secured21.*.com/|
 ||omnisnippet1.com^
 ||omnitest.xyz^
 ||omnoqkmpakh.com^
-||omnuvax.net^
 ||omooma.com^
 ||omphaliarainsagamic.cfd^
 ||oms.eu^
@@ -339361,7 +339400,6 @@ http://secured21.*.com/|
 ||on-outlet.shop^
 ||on2url.com^
 ||onairglobal.com^
-||onandasmilee.com^
 ||onasmiris.com^
 ||onbasex.com^
 ||onbestsellprods.com^
@@ -409497,7 +409535,6 @@ http://secured21.*.com/|
 ||citizenslifecreditbk.com^
 ||citizensofhumanityfits.shop^
 ||citlbank.com^
-||citly.me^
 ||citofcoltr.store^
 ||citrigroup.com^
 ||citrinecipher.com^
@@ -437575,7 +437612,6 @@ http://secured21.*.com/|
 ||globalagri.org^
 ||globalatlantisllc.com^
 ||globalbizso.com^
-||globalbraxen.digital^
 ||globalbtcwallet.com^
 ||globalcapitali.trade^
 ||globalcapitalsflow.com^
@@ -442489,7 +442525,6 @@ http://secured21.*.com/|
 ||healthdailyupdate.site^
 ||healthdating.xyz^
 ||healthfreedomidaho.org^
-||healthgridary.top^
 ||healthhive.cc^
 ||healthhive.vu^
 ||healthleaderfellow.com^
@@ -448442,7 +448477,6 @@ http://secured21.*.com/|
 ||inv-portal.cc^
 ||inv-stmt.vu^
 ||inv2bouncebit.site^
-||invairepla.casa^
 ||invariant-exchange.net^
 ||invarra.shop^
 ||invataxi.com^
@@ -482118,7 +482152,6 @@ http://secured21.*.com/|
 ||oqnet.cfd^
 ||oqnet.sbs^
 ||oqnmqt.online^
-||oqplatform.com^
 ||oqprpl.cfd^
 ||oqqenvdcxp.com^
 ||oqqrmz.lol^
@@ -499129,7 +499162,6 @@ http://secured21.*.com/|
 ||rippulse.shop^
 ||riprabalne.rest^
 ||riptidesoccer.org^
-||ripudtylos.casa^
 ||ripuh.com^
 ||riquecelaspain.live^
 ||riquezaslots.onl^
@@ -520496,7 +520528,6 @@ http://secured21.*.com/|
 ||truly6-dignissimos78.cfd^
 ||truly6-est58.cfd^
 ||truly6-neque28.cfd^
-||truly6-omnis80.cfd^
 ||truly6-rerum34.cfd^
 ||truly7-aut61.cfd^
 ||truly7-fugit59.cfd^
