@@ -22,7 +22,7 @@ If you already use any of the [sources](#sources) individually, remove them. The
 ## Reduction
 
 <!-- stats:start -->
-<p align="center"><img src="assets/reduction.svg" alt="Merged list: 560,818 rules, 27.8% fewer than the sum of its sources" width="820"></p>
+<p align="center"><img src="assets/reduction.svg" alt="Merged list: 563,228 rules, 27.7% fewer than the sum of its sources" width="820"></p>
 <!-- stats:end -->
 
 ## Sources
@@ -30,11 +30,11 @@ If you already use any of the [sources](#sources) individually, remove them. The
 <!-- sources:start -->
 | Rules | List (raw) | Source | Format | License |
 | ---: | --- | --- | --- | --- |
-| 298,594 | [HaGeZi's Threat Intelligence Feeds - medium version (best for browser/mobile ad blockers)](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt) | [Link](https://github.com/hagezi/dns-blocklists#tifmedium) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) |
-| 236,691 | [HaGeZi's Multi PRO - extended protection (recommended)](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt) | [Link](https://github.com/hagezi/dns-blocklists#pro) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) |
-| 218,547 | [oisd big](https://big.oisd.nl/) | [Link](https://oisd.nl/setup/adguardhome) | adblock | [GPL-3.0](https://oisd.nl/faq#license) |
+| 301,403 | [HaGeZi's Threat Intelligence Feeds - medium version (best for browser/mobile ad blockers)](https://raw.githubusercontent.com/hagezi/dns-blocklists/refs/heads/main/adblock/tif.medium.txt) | [Link](https://github.com/hagezi/dns-blocklists#tifmedium) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) |
+| 235,885 | [HaGeZi's Multi PRO - extended protection (recommended)](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt) | [Link](https://github.com/hagezi/dns-blocklists#pro) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) |
+| 218,682 | [oisd big](https://big.oisd.nl/) | [Link](https://oisd.nl/setup/adguardhome) | adblock | [GPL-3.0](https://oisd.nl/faq#license) |
 | 12,619 | [AntiMalwareAdGuardHome.txt](https://raw.githubusercontent.com/DandelionSprout/adfilt/refs/heads/master/Alternate%20versions%20Anti-Malware%20List/AntiMalwareAdGuardHome.txt) | [Link](https://github.com/DandelionSprout/adfilt) | adblock | [Dandelicence](https://github.com/DandelionSprout/adfilt/blob/master/LICENSE.md) |
-| 3,564 | [Complete Encrypted DNS Bypass Blocklist - incl. dnsbunker.org](https://raw.githubusercontent.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist/main/adblock/doh.txt) | [Link](https://github.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist) | adblock | [GPL-3.0](https://github.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist/blob/main/LICENSE) |
+| 3,563 | [Complete Encrypted DNS Bypass Blocklist - incl. dnsbunker.org](https://raw.githubusercontent.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist/main/adblock/doh.txt) | [Link](https://github.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist) | adblock | [GPL-3.0](https://github.com/EriusCalrissian/complete-doh-vpn-proxy-bypass-blocklist/blob/main/LICENSE) |
 | 1,888 | [HaGeZi's DynDNS - guards against dynamic DNS abuse!](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/dyndns.txt) | [Link](https://github.com/hagezi/dns-blocklists#dyndns) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) |
 | 1,382 | [HaGeZi's Badware Hoster - guards against malicious hosting services!](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/hoster.txt) | [Link](https://github.com/hagezi/dns-blocklists#hoster) | adblock | [GPL-3.0](https://github.com/hagezi/dns-blocklists/blob/main/LICENSE) |
 | 929 | [Stalkerware Indicators List](https://raw.githubusercontent.com/AdguardTeam/HostlistsRegistry/refs/heads/main/filters/security/filter_31_StalkerwareIndicatorsList/filter.txt) | [Link](https://github.com/AssoEchap/stalkerware-indicators) | adblock | [CC BY 4.0](https://github.com/AssoEchap/stalkerware-indicators#license) |
